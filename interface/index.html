@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Karaoke Downloader</title>
+  {{REFRESH}}
+  <title>Anything Karaoke - Pipeline Test</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 640px;
-      margin: 48px auto;
+      max-width: 760px;
+      margin: 40px auto;
       padding: 0 16px;
       background: #111;
       color: #f5f5f5;
@@ -51,18 +52,68 @@
       border-color: #ef4444;
       color: #fca5a5;
     }
-    video, audio {
+    .status {
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .badge {
+      background: #27272a;
+      border: 1px solid #3f3f46;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .track-label {
+      margin: 14px 0 4px;
+      font-size: 14px;
+      color: #a1a1aa;
+    }
+    audio, video {
       width: 100%;
-      margin-top: 12px;
       border-radius: 6px;
+    }
+    .lyrics-box {
+      max-height: 360px;
+      overflow-y: auto;
+      background: #141414;
+      border: 1px solid #2e2e2e;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .lyric-line {
+      padding: 6px 0;
+      border-bottom: 1px solid #222;
+    }
+    .lyric-line:last-child {
+      border-bottom: none;
+    }
+    .time {
+      color: #fb7185;
+      font-family: monospace;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .words {
+      color: #a1a1aa;
+      font-size: 12px;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
-  <h1>Karaoke Downloader</h1>
-  <form method="POST" action="/download">
+  <h1>Anything Karaoke - Pipeline Test</h1>
+  <form method="POST" action="/process">
     <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." required>
-    <button type="submit">Download</button>
+    <button type="submit">Run Test</button>
   </form>
   {{RESULT}}
 </body>

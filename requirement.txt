@@ -3,7 +3,9 @@ deno
 static-ffmpeg
 torch
 torchaudio
-audio-separator
+audio-separator[cpu]
+audioread
+librosa<1
 syncedlyrics
 stable-ts
 python-dotenv
