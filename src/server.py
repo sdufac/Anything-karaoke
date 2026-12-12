@@ -6,9 +6,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote
 
 try:
-    from download import ROOT_DIR, WORKSPACE_DIR, download_youtube
+    from download import OUTPUT_DIR, ROOT_DIR, WORKSPACE_DIR, download_youtube, ensure_directories
 except ImportError:
-    from src.download import ROOT_DIR, WORKSPACE_DIR, download_youtube
+    from src.download import OUTPUT_DIR, ROOT_DIR, WORKSPACE_DIR, download_youtube, ensure_directories
 
 HOST = "127.0.0.1"
 PORT = 8000
@@ -45,6 +45,20 @@ class KaraokeHandler(BaseHTTPRequestHandler):
                 data = file_path.read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", content_type)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+
+        if clean_path.startswith("/output/"):
+            rel_path = clean_path.removeprefix("/output/")
+            file_path = (OUTPUT_DIR / rel_path).resolve()
+            base_dir = OUTPUT_DIR.resolve()
+
+            if file_path.is_relative_to(base_dir) and file_path.is_file():
+                data = file_path.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "video/mp4")
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
@@ -92,6 +106,8 @@ class KaraokeHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    ensure_directories()
+    ThreadingHTTPServer.daemon_threads = True
     server = ThreadingHTTPServer((HOST, PORT), KaraokeHandler)
     print(f"Server running at http://{HOST}:{PORT}")
     try:

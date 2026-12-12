@@ -12,6 +12,7 @@ import yt_dlp
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 WORKSPACE_DIR = ROOT_DIR / "workspace"
+OUTPUT_DIR = ROOT_DIR / "output"
 
 
 @dataclass
@@ -23,6 +24,11 @@ class TrackAssets:
     duration: Optional[int]
     audio_path: str
     video_path: str
+
+
+def ensure_directories() -> None:
+    WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _ensure_binaries() -> None:
@@ -92,6 +98,7 @@ def _download_video_mp4(url: str, track_dir: Path) -> Path:
 
 
 def download_youtube(url: str, workspace: Path = WORKSPACE_DIR) -> TrackAssets:
+    ensure_directories()
     _ensure_binaries()
 
     with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "noplaylist": True}) as ydl:
@@ -128,6 +135,8 @@ def download_youtube(url: str, workspace: Path = WORKSPACE_DIR) -> TrackAssets:
     )
     return assets
 
+
+ensure_directories()
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
