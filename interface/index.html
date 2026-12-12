@@ -4,20 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {{REFRESH}}
-  <title>Anything Karaoke - Pipeline Test</title>
+  <title>Anything Karaoke</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 760px;
+      max-width: 780px;
       margin: 40px auto;
       padding: 0 16px;
       background: #111;
       color: #f5f5f5;
     }
-    form {
+    h1 {
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #a1a1aa;
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .search-form {
       display: flex;
       gap: 8px;
-      margin: 24px 0;
     }
     input[type="url"] {
       flex: 1;
@@ -28,7 +36,7 @@
       color: #fff;
       font-size: 16px;
     }
-    button {
+    .primary-btn {
       padding: 12px 20px;
       border-radius: 6px;
       border: none;
@@ -38,8 +46,19 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button:hover {
+    .primary-btn:hover {
       background: #be123c;
+    }
+    .options-row {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+    .options-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
     .card {
       background: #1c1c1c;
@@ -56,6 +75,10 @@
       border-color: #f59e0b;
       color: #fde68a;
     }
+    .notice {
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
     .badges {
       display: flex;
       gap: 8px;
@@ -69,52 +92,90 @@
       border-radius: 999px;
       font-size: 13px;
     }
-    .track-label {
-      margin: 14px 0 4px;
-      font-size: 14px;
-      color: #a1a1aa;
+    .library-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
-    audio, video {
+    .library-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .library-count {
+      color: #a1a1aa;
+      font-size: 13px;
+    }
+    .library-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .library-item-form {
+      margin: 0;
+    }
+    .library-item {
       width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
       border-radius: 6px;
+      border: 1px solid #2e2e32;
+      background: #161618;
+      color: #f5f5f5;
+      text-align: left;
+      cursor: pointer;
+      font-size: 15px;
     }
-    .lyrics-box {
-      max-height: 360px;
-      overflow-y: auto;
-      background: #141414;
-      border: 1px solid #2e2e2e;
-      border-radius: 6px;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 1.6;
+    .library-item:hover {
+      border-color: #e11d48;
+      background: #22171b;
     }
-    .lyric-line {
-      padding: 6px 0;
-      border-bottom: 1px solid #222;
+    .lib-title {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .lyric-line:last-child {
-      border-bottom: none;
-    }
-    .time {
-      color: #fb7185;
-      font-family: monospace;
-      font-size: 12px;
-      margin-right: 8px;
-    }
-    .words {
+    .lib-meta {
       color: #a1a1aa;
-      font-size: 12px;
-      margin-top: 2px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .empty-lib {
+      color: #71717a;
+      font-size: 14px;
+      margin: 8px 0 0;
     }
   </style>
 </head>
 <body>
-  <h1>Anything Karaoke - Pipeline Test</h1>
+  <h1>Anything Karaoke</h1>
+  <p class="subtitle">Paste a YouTube link to generate a karaoke video in output/</p>
+
   <form method="POST" action="/process">
-    <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." required>
-    <button type="submit">Run Test</button>
+    <div class="search-form">
+      <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." required>
+      <button type="submit" class="primary-btn">Generate</button>
+    </div>
+    <div class="options-row">
+      <label>
+        <input type="checkbox" name="keep_vocals" value="1">
+        Keep original vocals (test mode)
+      </label>
+    </div>
   </form>
-  {{RESULT}}
+
+  {{STATUS}}
+
+  <div class="card">
+    <div class="library-header">
+      <h2>Library</h2>
+      <span class="library-count">Click a video to open in default player</span>
+    </div>
+    {{LIBRARY}}
+  </div>
 </body>
 </html>
