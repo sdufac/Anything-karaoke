@@ -2,3 +2,4 @@ venv/
 output/
 workspace/
 models/
+src/__pycache__/
