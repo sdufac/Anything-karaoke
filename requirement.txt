@@ -1,3 +1,9 @@
 yt-dlp[default]
 deno
 static-ffmpeg
+torch
+torchaudio
+audio-separator
+syncedlyrics
+stable-ts
+python-dotenv
