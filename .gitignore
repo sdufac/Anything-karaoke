@@ -9,3 +9,4 @@ workspace/*
 output/*
 !output/.gitkeep
 models/
+config.toml
