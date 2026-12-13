@@ -1,6 +1,10 @@
 venv/
-output/
-workspace/
-models/
-src/__pycache__/
+.venv/
+__pycache__/
+*.py[cod]
 .DS_Store
+.env
+workspace/*
+!workspace/.gitkeep
+output/*
+!output/.gitkeep
