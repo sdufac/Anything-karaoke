@@ -8,3 +8,4 @@ workspace/*
 !workspace/.gitkeep
 output/*
 !output/.gitkeep
+models/
